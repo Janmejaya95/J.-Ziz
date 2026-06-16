@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>J. Ziz</title>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..500;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* --- Reset & Base Styles --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #000000; /* Pure black perfectly melts the moon's background box away */
+            color: #e5e5e5;
+            font-family: 'EB Garamond', serif; /* Matching the exact typography style */
+            display: flex;
+            min-height: 100vh;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- Layout Structure --- */
+        .sidebar {
+            width: 320px;
+            padding: 140px 0 0 90px; /* Precise alignment from the reference */
+            position: fixed;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            z-index: 10;
+        }
+
+        .main-content {
+            margin-left: 320px;
+            padding: 0;
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center; /* Centers the moon perfectly in the viewport */
+            height: 100vh;
+        }
+
+        /* --- Typography & Navigation --- */
+        .site-title {
+            font-size: 2.1rem;
+            font-weight: 400;
+            margin-bottom: 35px;
+            color: #ffffff;
+            letter-spacing: -0.5px;
+        }
+
+        nav ul {
+            list-style: none;
+        }
+
+        nav li {
+            margin-bottom: 10px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #cccccc; /* Clean off-white for unselected links */
+            font-size: 1.25rem;
+            transition: color 0.15s ease;
+        }
+
+        .nav-link:hover {
+            color: #ffffff;
+        }
+
+        /* Matching the exact classic blue and underline state from the reference */
+        .nav-link.active {
+            color: #3b82f6; 
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        /* --- Content Sections --- */
+        .content-section {
+            display: none;
+            width: 100%;
+            max-width: 750px;
+            padding: 140px 60px 60px 60px; /* Matches sidebar top alignment */
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+
+        /* Remove padding for home layout so the image takes proper spacing */
+        #home.content-section {
+            padding: 0;
+            max-width: none;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        #home.active {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* --- Seamless Image Integration --- */
+        .home-image {
+            max-width: 55%; /* Matches the exact scale and breathing room of the reference site */
+            max-height: 85vh;
+            object-fit: contain;
+            display: block;
+        }
+
+        /* Content Text Styles matching your custom request layout */
+        .content-section h3 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: #ffffff;
+            margin-bottom: 20px;
+            letter-spacing: -0.5px;
+        }
+
+        .content-section p {
+            margin-bottom: 20px;
+            color: #cccccc;
+            font-size: 1.15rem;
+            line-height: 1.8;
+        }
+
+        .date-stamp {
+            color: #888888 !important;
+            font-size: 1.05rem !important;
+            margin-top: 25px;
+        }
+
+        /* Minimal Contact Link Styles */
+        .contact-link {
+            color: #cccccc;
+            text-decoration: none;
+            transition: color 0.15s ease;
+            font-size: 1.15rem;
+        }
+
+        .contact-link:hover {
+            color: #3b82f6;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        /* --- Books Layout --- */
+        .book-list {
+            list-style: none;
+        }
+
+        .book-item {
+            margin-bottom: 35px;
+        }
+
+        .book-title {
+            font-size: 1.35rem;
+            color: #ffffff;
+        }
+        
+        .book-author {
+            color: #888888;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            display: block;
+            font-style: italic;
+        }
+
+        /* --- Smooth Fade Animation --- */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* --- Responsive Design for Mobile --- */
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                padding: 50px 40px 30px 40px;
+            }
+
+            .site-title {
+                margin-bottom: 25px;
+            }
+
+            nav ul {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+
+            nav li {
+                margin-bottom: 0;
+            }
+
+            .main-content {
+                margin-left: 0;
+                height: auto;
+                padding: 40px;
+            }
+
+            .content-section {
+                padding: 40px 0;
+            }
+
+            .home-image {
+                max-width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h1 class="site-title">J. Ziz</h1>
+        <nav>
+            <ul>
+                <li><a href="#" class="nav-link active" data-target="home">Home</a></li>
+                <li><a href="#" class="nav-link" data-target="about">About</a></li>
+                <li><a href="#" class="nav-link" data-target="gear">Gear</a></li>
+                <li><a href="#" class="nav-link" data-target="books">Books</a></li>
+                <li><a href="#" class="nav-link" data-target="thoughts">Thoughts</a></li>
+                <li><a href="#" class="nav-link" data-target="contact">Contact</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        
+        <section id="home" class="content-section active">
+            <img src="Moon 07-04-2007.png" alt="The Moon" class="home-image">
+        </section>
+
+        <section id="about" class="content-section">
+            <p>hi, i'm jay. currently a student at iim bangalore splitting time between digital business and finance.</p>
+            <p>i don't care much for traditional cvs. most of my time is spent on self-taught pursuits — doing deep-dive research on companies, learning financial modeling, and building valuation frameworks from scratch. just trying to understand how things work from the inside out.</p>
+        </section>
+
+        <section id="gear" class="content-section">
+            <h3>- tech</h3>
+            <p>
+                main computer — m1 macbook air 256gb<br>
+                phone — samsung galaxy a14 5g 128gb<br>
+                headphones — apple wired earphones, boat rockerz 512 anc<br>
+                mouse — lenovo 600 bluetooth 5.0 silent mouse
+            </p>
+            <p class="date-stamp">[06/16/26]</p>
+        </section>
+
+        <section id="books" class="content-section">
+            <ul class="book-list">
+                <li class="book-item">
+                    <span class="book-title">The Book Title</span>
+                    <span class="book-author">by Author Name</span>
+                    <p>Your brief, unfiltered thoughts on the book go here.</p>
+                </li>
+            </ul>
+        </section>
+
+        <section id="thoughts" class="content-section">
+            <p>under construction, will be out soon.</p>
+        </section>
+
+        <section id="contact" class="content-section">
+            <p><a href="mailto:janmejaya9595@gmail.com" class="contact-link">email — janmejaya9595@gmail.com</a></p>
+        </section>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const contentSections = document.querySelectorAll('.content-section');
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault(); 
+
+                    navLinks.forEach(nav => nav.classList.remove('active'));
+                    contentSections.forEach(section => section.classList.remove('active'));
+
+                    this.classList.add('active');
+
+                    const targetId = this.getAttribute('data-target');
+                    const targetSection = document.getElementById(targetId);
+                    if(targetSection) {
+                        targetSection.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
